@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amministratore</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Amministratore</h1>
+
+    <h2>Modello in uso</h2>
+    <p>Sono tutte regressioni lineari: cambiano i dati con cui sono state
+addestrate. Il modello scelto è quello che usa la pagina <a href="/canone">/canone</a>.</p>
+    <form id="modulo_modello">
+        <label for="modello">Modello</label>
+        <select id="modello"></select>
+        <button type="submit">Usa questo modello</button>
+    </form>
+    <p class="esito" id="esito_modello"></p>
+
+    <h2>Carica un nuovo modello</h2>
+    <p>Due passaggi. Prima carichi un CSV con le colonne <code>superficie_mq</code>,
+<code>distanza_centro_km</code>, <code>piano</code> e <code>canone_mensile</code>. Poi addestri
+con quei dati una nuova regressione lineare, che si aggiunge all'elenco dei modelli.</p>
+    <form id="modulo_csv">
+        <label for="file_csv">File CSV</label>
+        <input type="file" id="file_csv" accept=".csv,text/csv" required>
+        <button type="submit">Carica il CSV</button>
+    </form>
+    <p class="esito" id="esito_csv"></p>
+    <button type="button" id="addestra" disabled>Addestra il modello</button>
+    <p class="esito" id="esito_addestra"></p>
+
+    <h2>Limiti accettati</h2>
+    <p>Ogni modello ha i suoi limiti. Sotto ogni titolo vedi l'intervallo che il modello
+in uso ha visto in addestramento: fuori da lì la stima non è affidabile.</p>
+    <form id="modulo">
+        <h3>Superficie (metri quadri)</h3>
+        <p class="appreso" id="appreso_superficie_mq"></p>
+        <div class="coppia">
+            <div>
+                <label for="superficie_mq_minimo">Minimo</label>
+                <input type="number" id="superficie_mq_minimo" step="any" required>
+            </div>
+            <div>
+                <label for="superficie_mq_massimo">Massimo</label>
+                <input type="number" id="superficie_mq_massimo" step="any" required>
+            </div>
+        </div>
+        <p class="avviso" id="avviso_superficie_mq"></p>
+
+        <h3>Distanza dal centro (km)</h3>
+        <p class="appreso" id="appreso_distanza_centro_km"></p>
+        <div class="coppia">
+            <div>
+                <label for="distanza_centro_km_minimo">Minimo</label>
+                <input type="number" id="distanza_centro_km_minimo" step="any" required>
+            </div>
+            <div>
+                <label for="distanza_centro_km_massimo">Massimo</label>
+                <input type="number" id="distanza_centro_km_massimo" step="any" required>
+            </div>
+        </div>
+        <p class="avviso" id="avviso_distanza_centro_km"></p>
+
+        <h3>Piano (0 = piano terra)</h3>
+        <p class="appreso" id="appreso_piano"></p>
+        <div class="coppia">
+            <div>
+                <label for="piano_minimo">Minimo</label>
+                <input type="number" id="piano_minimo" step="1" required>
+            </div>
+            <div>
+                <label for="piano_massimo">Massimo</label>
+                <input type="number" id="piano_massimo" step="1" required>
+            </div>
+        </div>
+        <p class="avviso" id="avviso_piano"></p>
+
+        <button type="submit">Salva i limiti</button>
+        <button type="button" class="secondario" id="ripristina">Usa i valori del modello</button>
+    </form>
+    <p id="risultato"></p>
+    <script src="/static/admin.js"></script>
+</body>
+</html>

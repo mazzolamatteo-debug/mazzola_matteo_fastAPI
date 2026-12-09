@@ -10,11 +10,11 @@
     <p>Scrivi i dati dell'appartamento: il modello stima il canone mensile.</p>
     <form id="modulo">
         <label for="superficie_mq">Superficie (metri quadri)</label>
-        <input type="number" id="superficie_mq" min="20" max="160" step="any" required>
+        <input type="number" id="superficie_mq" step="any" required>
         <label for="distanza_centro_km">Distanza dal centro (km)</label>
-        <input type="number" id="distanza_centro_km" min="0" max="12" step="any" required>
+        <input type="number" id="distanza_centro_km" step="any" required>
         <label for="piano">Piano (0 = piano terra)</label>
-        <input type="number" id="piano" min="0" max="8" required>
+        <input type="number" id="piano" required>
         <button type="submit">Stima il canone</button>
     </form>
     <p id="risultato"></p>
