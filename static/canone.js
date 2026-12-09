@@ -1,25 +1,31 @@
-// canone.js - manda i dati dell'appartamento al server e scrive il canone stimato
+// canone.js - slider limitati dal modello, manda i dati al server e scrive il canone stimato
+const COLONNE = ["superficie_mq", "distanza_centro_km", "piano"];
 const modulo = document.getElementById("modulo");
 const risultato = document.getElementById("risultato");
 
-// 0. appena la pagina si apre, chiediamo al server i limiti e li mettiamo negli input
-async function caricaLimiti() {
-    const risposta = await fetch("/limiti");
-    const limiti = await risposta.json();
-    for (const campo in limiti) {
-        // gli id degli input sono uguali ai nomi delle colonne del modello
-        const input = document.getElementById(campo);
-        input.min = limiti[campo].minimo;
-        input.max = limiti[campo].massimo;
-        input.placeholder = limiti[campo].minimo + " - " + limiti[campo].massimo;
+// scrive accanto al nome del campo il valore dello slider
+function mostraValore(campo) {
+    document.getElementById("valore_" + campo).textContent = document.getElementById(campo).value;
+}
+
+// 0. appena la pagina si apre, chiediamo i limiti al server e li mettiamo negli slider
+async function impostaSlider() {
+    const limiti = await (await fetch("/limiti")).json();
+    for (const campo of COLONNE) {
+        const slider = document.getElementById(campo);
+        slider.min = limiti[campo].min;
+        slider.max = limiti[campo].max;
+        slider.value = (limiti[campo].min + limiti[campo].max) / 2;   // parte a metà
+        mostraValore(campo);
+        slider.addEventListener("input", function () { mostraValore(campo); });
     }
 }
-caricaLimiti();
+impostaSlider();
 
 modulo.addEventListener("submit", async function (evento) {
     evento.preventDefault(); // la pagina non si ricarica
 
-    // 1. raccogliamo i dati del modulo, con i nomi dei campi della classe Appartamento
+    // 1. raccogliamo i valori degli slider, con i nomi dei campi della classe Appartamento
     const appartamento = {
         superficie_mq: Number(document.getElementById("superficie_mq").value),
         distanza_centro_km: Number(document.getElementById("distanza_centro_km").value),
@@ -32,9 +38,14 @@ modulo.addEventListener("submit", async function (evento) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(appartamento)
     });
-    
+
     // 3. leggiamo la risposta e la scriviamo nella pagina
     const dati = await risposta.json();
-    risultato.textContent = "Canone stimato: " + dati.canone_mensile + " € al mese"
-        + " (modello addestrato con " + dati.righe_modello + " righe)";
+    if (risposta.ok) {
+        risultato.className = "";
+        risultato.textContent = "Canone stimato: " + dati.canone_mensile + " € al mese";
+    } else {
+        risultato.className = "errore";
+        risultato.textContent = dati.detail;
+    }
 });

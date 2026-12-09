@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
-    <meta charset="UTF-8">
-    <title>Quanto costa l'affitto?</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-    <h1>Quanto costa l'affitto?</h1>
-    <p>Scrivi i dati dell'appartamento: il modello stima il canone mensile.</p>
-    <form id="modulo">
-        <label for="superficie_mq">Superficie (metri quadri)</label>
-        <input type="number" id="superficie_mq" step="any" required>
-        <label for="distanza_centro_km">Distanza dal centro (km)</label>
-        <input type="number" id="distanza_centro_km" step="any" required>
-        <label for="piano">Piano (0 = piano terra)</label>
-        <input type="number" id="piano" required>
-        <button type="submit">Stima il canone</button>
-    </form>
-    <p id="risultato"></p>
-    <script src="/static/canone.js"></script>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Quanto costa l'affitto?</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <h1>Quanto costa l'affitto?</h1>
+        <p>Muovi gli slider: il modello stima il canone mensile.</p>
+        <form id="modulo">
+            <label for="superficie_mq">Superficie (metri quadri): <span id="valore_superficie_mq"></span></label>
+            <input type="range" id="superficie_mq" step="1">
+            <label for="distanza_centro_km">Distanza dal centro (km): <span id="valore_distanza_centro_km"></span></label>
+            <input type="range" id="distanza_centro_km" step="0.1">
+            <label for="piano">Piano (0 = piano terra): <span id="valore_piano"></span></label>
+            <input type="range" id="piano" step="1">
+            <button type="submit">Stima il canone</button>
+        </form>
+        <p id="risultato"></p>
+        <script src="/static/canone.js"></script>
+    </body>
 </html>
